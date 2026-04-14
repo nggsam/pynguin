@@ -139,20 +139,20 @@ def _create_argument_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: List[str] = None) -> int:
-    """Entry point of the Pynguin automatic unit test generation framework.
-
-    :arg: argv List of command-line arguments
-    :return: An integer representing the success of the program run.  0 means
-    success, all non-zero exit codes indicate errors.
-    """
     if argv is None:
-        argv = sys.argv
+        argv = list(sys.argv)
+    else:
+        argv = list(argv)
+        if not argv or argv[0].startswith("-"):
+            argv = ["pynguin"] + argv
+
     if len(argv) <= 1:
         argv.append("--help")
+
     parser = _create_argument_parser()
-    generator = Pynguin(parser)
+    generator = Pynguin(parser, argv[1:])
     return generator.run()
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    sys.exit(main())
