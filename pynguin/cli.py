@@ -147,10 +147,19 @@ def main(argv: List[str] = None) -> int:
     """
     if argv is None:
         argv = sys.argv
-    if len(argv) <= 1:
-        argv.append("--help")
+
+    # We make a copy of the arguments to avoid mutating the original list (e.g., sys.argv).
+    # We also ensure that we have at least one element in the list so that the
+    # slice argv[1:] later works as expected.
+    effective_argv = list(argv)
+    if not effective_argv:
+        effective_argv = ["pynguin"]
+
+    if len(effective_argv) <= 1:
+        effective_argv.append("--help")
+
     parser = _create_argument_parser()
-    generator = Pynguin(parser)
+    generator = Pynguin(parser, effective_argv[1:])
     return generator.run()
 
 
