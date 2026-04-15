@@ -147,10 +147,11 @@ def main(argv: List[str] = None) -> int:
     """
     if argv is None:
         argv = sys.argv
-    if len(argv) <= 1:
-        argv.append("--help")
+    arguments = argv[1:]
+    if not arguments:
+        arguments.append("--help")
     parser = _create_argument_parser()
-    generator = Pynguin(parser)
+    generator = Pynguin(parser, arguments)
     return generator.run()
 
 
