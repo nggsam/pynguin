@@ -6,7 +6,7 @@ authors = ["Stephan Lukasczyk <stephan@lukasczyk.me>"]
 license = "LGPL-3.0+"
 readme = "README.md"
 repository = "https://github.com/stephanlukasczyk/pynguin"
-keywords = "unit test, generation, randoop, automated"
+keywords = ["unit test", "generation", "randoop", "automated"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Environment :: Console",
